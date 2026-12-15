@@ -4,6 +4,7 @@ import CoreSkill from "../components/CoreSkill";
 import Experience from "../components/Experience";
 import Projects from "../components/Projects";
 import { useState } from "react";
+import resume from "../../public/CV -zaky.pdf"
 // import { supabase } from "../lib/supabase";
 
 // interface Resume {
@@ -169,8 +170,7 @@ function Identity() {
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 opacity-75 transform-none">
                     
                       <a
-                        href='../assets/CV - Zaky Abiyyu Andri-V1 (1) (4).pdf'
-                        download=""
+                        href={resume}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group flex items-center gap-2 px-6 py-3 bg-white/25 dark:bg-white/5 rounded-full hover:bg-white/30 dark:hover:bg-white/10 transition-colors w-full sm:w-auto"

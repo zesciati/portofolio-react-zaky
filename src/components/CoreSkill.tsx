@@ -1,5 +1,5 @@
 const languages = ["Typescript", "Javascript", "Html", "CSS"];
-const backends = ["Node.js", "Express.js", "MySQL", "Directus", "Supabase"];
+const backends = ["Node.js", "Express.js", "MySQL", "Directus", "Supabase", "Laravel"];
 const tools = [
   "Github",
   "Git",
@@ -25,7 +25,6 @@ function CoreSkill() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <div className="flex items-center space-x-2 mb-2">
-               
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -47,7 +46,10 @@ function CoreSkill() {
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {languages.map((language) => (
-                  <span className="px-2.5 py-1 text-sm bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full ring-1 ring-gray-200 dark:ring-gray-700" key={language}>
+                  <span
+                    className="px-2.5 py-1 text-sm bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full ring-1 ring-gray-200 dark:ring-gray-700"
+                    key={language}
+                  >
                     {language}
                   </span>
                 ))}
@@ -55,8 +57,6 @@ function CoreSkill() {
             </div>
             <div>
               <div className="flex items-center space-x-2 mb-2">
-              
-
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -78,7 +78,10 @@ function CoreSkill() {
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {backends.map((backend) => (
-                  <span className="px-2.5 py-1 text-sm bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full ring-1 ring-gray-200 dark:ring-gray-700" key={backend}>
+                  <span
+                    className="px-2.5 py-1 text-sm bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full ring-1 ring-gray-200 dark:ring-gray-700"
+                    key={backend}
+                  >
                     {backend}
                   </span>
                 ))}
@@ -107,7 +110,10 @@ function CoreSkill() {
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {tools.map((tool) => (
-                  <span className="px-2.5 py-1 text-sm bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full ring-1 ring-gray-200 dark:ring-gray-700" key={tool}>
+                  <span
+                    className="px-2.5 py-1 text-sm bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full ring-1 ring-gray-200 dark:ring-gray-700"
+                    key={tool}
+                  >
                     {tool}
                   </span>
                 ))}
