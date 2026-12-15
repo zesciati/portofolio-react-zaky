@@ -3,13 +3,13 @@ import FaceZaky from "../assets/pixelimage.png";
 import CoreSkill from "../components/CoreSkill";
 import Experience from "../components/Experience";
 import Projects from "../components/Projects";
-import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { useState } from "react";
+// import { supabase } from "../lib/supabase";
 
-interface Resume {
-  id: number;
-  resume: string;
-}
+// interface Resume {
+//   id: number;
+//   resume: string;
+// }
 
 function Identity() {
   const [isLight, setLight] = useState(false);
@@ -17,21 +17,21 @@ function Identity() {
     setLight(!isLight);
   };
 
-  const [resumeUrl, setResumeUrl] = useState<string>("");
+  // const [resumeUrl, setResumeUrl] = useState<string>("");
 
-  useEffect(() => {
-    const fetchResume = async () => {
-      const { data, error } = await supabase
-        .from("resumes")
-        .select("*")
-        .single(); // since there's only one row
+  // useEffect(() => {
+  //   const fetchResume = async () => {
+  //     const { data, error } = await supabase
+  //       .from("resumes")
+  //       .select("*")
+  //       .single(); // since there's only one row
 
-      if (error) console.error(error);
-      else setResumeUrl((data as Resume).resume);
-    };
+  //     if (error) console.error(error);
+  //     else setResumeUrl((data as Resume).resume);
+  //   };
 
-    fetchResume();
-  }, []);
+  //   fetchResume();
+  // }, []);
 
   return (
     <div
@@ -167,9 +167,9 @@ function Identity() {
                     </a>
                   </div>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 opacity-75 transform-none">
-                    {resumeUrl && (
+                    
                       <a
-                        href={resumeUrl}
+                        href='../assets/CV - Zaky Abiyyu Andri-V1 (1) (4).pdf'
                         download=""
                         target="_blank"
                         rel="noopener noreferrer"
@@ -194,7 +194,7 @@ function Identity() {
                           View Resume
                         </span>
                       </a>
-                    )}
+                    
                   </div>
                   {/* <a
                     href="https://portfolio-zak.pages.dev/"
