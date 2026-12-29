@@ -51,3 +51,8 @@ bun run build
 
 1. menggunakan supabase hanya untuk resume saja karena itu yang paling sering berubah pada Identity.tsx
    a.Supabase(zesciati's Project) -> Table editor -> resumes(table) -> kolom resume terdapat url resume(Storage(sidebar) -> my-resumes -> titik 3  -> get url)
+
+
+# reference 
+
+https://dribbble.com/shots/27304684-Travel-Service-Website

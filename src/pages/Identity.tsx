@@ -3,37 +3,14 @@ import FaceZaky from "../assets/pixelimage.png";
 import CoreSkill from "../components/CoreSkill";
 import Experience from "../components/Experience";
 import Projects from "../components/Projects";
-import { useState } from "react";
-import resume from "../../public/CV -zaky.pdf"
-// import { supabase } from "../lib/supabase";
+// import { useState } from "react";
+import { useTheme } from "../utils";
+import resume from "../../public/CV -zaky.pdf";
 
-// interface Resume {
-//   id: number;
-//   resume: string;
-// }
 
 function Identity() {
-  const [isLight, setLight] = useState(false);
-  const toggleTheme = () => {
-    setLight(!isLight);
-  };
-
-  // const [resumeUrl, setResumeUrl] = useState<string>("");
-
-  // useEffect(() => {
-  //   const fetchResume = async () => {
-  //     const { data, error } = await supabase
-  //       .from("resumes")
-  //       .select("*")
-  //       .single(); // since there's only one row
-
-  //     if (error) console.error(error);
-  //     else setResumeUrl((data as Resume).resume);
-  //   };
-
-  //   fetchResume();
-  // }, []);
-
+  const {isLight, toggleTheme} = useTheme();
+  
   return (
     <div
       className={
@@ -76,7 +53,29 @@ function Identity() {
           </svg>
         )}
       </button>
-      <main className="min-h-screen md:h-max flex flex-col bg-olive-300 dark:bg-gray-900 pb-16 sm:pb-0">
+
+      <div
+        id="navbar"
+        className={`sticky top-2 backdrop-blur-sm w-[95%] max-w-xl flex justify-evenly mx-auto p-2 z-10  rounded-md ${isLight ? "bg-black/10" : "bg-white/10"}`}
+      >
+        <a
+          href="#profile"
+          className={`font-semibold  p-1.5 rounded-sm  ${isLight ? "hover:bg-black/10 hover:backdrop-blur-xl" : "hover:bg-white/10 hover:backdrop-blur-xl"}`}
+        >
+          Profile
+        </a>
+        <a
+          href="#projects"
+          className={`font-semibold  p-1.5 rounded-sm  ${isLight ? "hover:bg-black/10 hover:backdrop-blur-xl" : "hover:bg-white/10 hover:backdrop-blur-xl"}`}
+        >
+          Project
+        </a>
+      </div>
+
+      <main
+        className="min-h-screen md:h-max flex flex-col bg-olive-300 dark:bg-gray-900 pb-16 sm:pb-0"
+        id="profile"
+      >
         <div className="flex-1 grid grid-cols-1 md:grid-cols-5">
           <div className="md:col-span-2 border-b md:border-b-0 md:border-r border-gray-200 dark:border-gray-800 md:flex md:items-center">
             <div className="w-full py-8 md:py-0 bg-olive-300 dark:bg-gray-900 px-6 pt-16 sm:pt-0">
@@ -168,33 +167,31 @@ function Identity() {
                     </a>
                   </div>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 opacity-75 transform-none">
-                    
-                      <a
-                        href={resume}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-center gap-2 px-6 py-3 bg-white/25 dark:bg-white/5 rounded-full hover:bg-white/30 dark:hover:bg-white/10 transition-colors w-full sm:w-auto"
+                    <a
+                      href={resume}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-2 px-6 py-3 bg-white/25 dark:bg-white/5 rounded-full hover:bg-white/30 dark:hover:bg-white/10 transition-colors w-full sm:w-auto"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth="1.5"
+                        stroke="currentColor"
+                        className="size-4 text-gray-700 dark:text-gray-300"
                       >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          strokeWidth="1.5"
-                          stroke="currentColor"
-                          className="size-4 text-gray-700 dark:text-gray-300"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
-                          />
-                        </svg>
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
+                        />
+                      </svg>
 
-                        <span className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
-                          View Resume
-                        </span>
-                      </a>
-                    
+                      <span className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                        View Resume
+                      </span>
+                    </a>
                   </div>
                   {/* <a
                     href="https://portfolio-zak.pages.dev/"
@@ -212,7 +209,7 @@ function Identity() {
           </div>
         </div>
       </main>
-      <section className="antialiased">
+      <section className="antialiased scroll-mt-16" id="projects">
         <Projects />
       </section>
     </div>
