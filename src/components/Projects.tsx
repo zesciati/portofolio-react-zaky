@@ -56,7 +56,6 @@ function Projects() {
             </div>
           ))}
         </div>
-        <a href="/PortfolioProjects.tsx" className={'flex justify-end mt-20'}>More Project</a>
       </section>
     </div>
   );
